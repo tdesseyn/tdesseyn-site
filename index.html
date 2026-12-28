@@ -36,17 +36,18 @@ button,.btn{font:inherit;font-size:16px;font-weight:600;border-radius:999px;padd
 <a class="small" href="https://taylordesseyn.beehiiv.com/?utm_source=tdesseyn.com&amp;utm_medium=vlog-intro&amp;utm_campaign=vlog-intro" target="_blank" rel="noopener">get my weekly email</a>
 <script>
 document.getElementById("t").textContent=VLOG_TITLE;
+["t"].forEach(function(id){var el=document.getElementById(id);el.style.cursor="pointer";el.addEventListener("click",function(){document.getElementById("snd").click();});});
 var enter=document.getElementById("enter"); enter.href=SITE;
 function seen(){try{localStorage.setItem("seen_"+VLOG_ID,"1")}catch(e){}}
 enter.addEventListener("click",seen);
-var player;
+var player, wantSound=false;
 function onYouTubeIframeAPIReady(){
   player=new YT.Player("yt",{videoId:VLOG_ID,playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,modestbranding:1},
-    events:{onReady:function(e){e.target.mute();e.target.playVideo();seen();},
+    events:{onReady:function(e){if(wantSound){e.target.unMute();e.target.setVolume(100);}else{e.target.mute();}e.target.playVideo();seen();},
             onStateChange:function(e){if(e.data===0){location.href=SITE;}}}});
 }
 document.getElementById("snd").addEventListener("click",function(){
-  if(!player)return; if(player.isMuted()){player.unMute();player.setVolume(100);player.playVideo();this.textContent="mute";}else{player.mute();this.textContent="tap for sound";}
+  if(!player||!player.isMuted){wantSound=true;this.textContent="mute";return;} if(player.isMuted()){player.unMute();player.setVolume(100);player.playVideo();this.textContent="mute";}else{player.mute();this.textContent="tap for sound";}
 });
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
